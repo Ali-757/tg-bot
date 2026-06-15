@@ -3,8 +3,8 @@ services:
     name: attendance-bot
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build
-    startCommand: npm start
+    buildCommand: npm install
+    startCommand: node server/index.js
     envVars:
       - key: NODE_VERSION
         value: "20"
