@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: attendance-bot
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: BOT_TOKEN
+        sync: false
+      - key: BOSS_ID
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: OFFICE_LATITUDE
+        sync: false
+      - key: OFFICE_LONGITUDE
+        sync: false
+      - key: OFFICE_RADIUS_METERS
+        sync: false
+      - key: WORK_START
+        value: "09:00"
+      - key: WORK_END
+        value: "18:00"
+      - key: DEFAULT_LANGUAGE
+        value: ru
+      - key: DB_FILE
+        value: attendance.db
+      - key: REQUIRE_LIVE_LOCATION
+        value: "true"

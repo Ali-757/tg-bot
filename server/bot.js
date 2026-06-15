@@ -416,6 +416,30 @@ bot.on("text", async (ctx) => {
   if ([TEXTS.ru.btn_delete_employee, TEXTS.uz.btn_delete_employee].includes(text)) return deleteEmployeeStart(ctx);
 });
 
-bot.launch().then(() => console.log("✅ JS Telegram bot запущен"));
-process.once("SIGINT", () => bot.stop("SIGINT"));
-process.once("SIGTERM", () => bot.stop("SIGTERM"));
+bot.catch((err, ctx) => {
+  console.error("Bot error:", err?.message || err);
+  if (ctx) {
+    ctx.reply("⚠️ Произошла ошибка. Попробуйте ещё раз.").catch(() => undefined);
+  }
+});
+
+async function startBot() {
+  await bot.launch();
+  console.log("✅ JS Telegram bot запущен");
+  return bot;
+}
+
+async function stopBot(reason) {
+  await bot.stop(reason);
+}
+
+module.exports = { startBot, stopBot, bot };
+
+if (require.main === module) {
+  startBot().catch((err) => {
+    console.error("Не удалось запустить бота:", err);
+    process.exit(1);
+  });
+  process.once("SIGINT", () => stopBot("SIGINT"));
+  process.once("SIGTERM", () => stopBot("SIGTERM"));
+}

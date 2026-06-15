@@ -20,5 +20,6 @@ module.exports = {
   WORK_END: process.env.WORK_END || "18:00",
   DEFAULT_LANGUAGE: process.env.DEFAULT_LANGUAGE || "ru",
   DB_FILE: process.env.DB_FILE || "attendance.db",
-  API_PORT: Number(process.env.API_PORT || 3001)
+  API_PORT: Number(process.env.API_PORT || 3001),
+  PORT: Number(process.env.PORT || process.env.API_PORT || 3001)
 };
