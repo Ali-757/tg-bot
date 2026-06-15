@@ -1,0 +1,28 @@
+{
+  "name": "attendance-bot-js-react",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server/bot.js",
+    "bot": "node server/bot.js",
+    "api": "node server/api.js",
+    "dev": "vite --host 127.0.0.1",
+    "app": "concurrently \"npm run api\" \"npm run dev\"",
+    "build": "vite build",
+    "check": "node --check server/bot.js && node --check server/api.js"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "better-sqlite3": "^11.8.1",
+    "concurrently": "^9.1.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "telegraf": "^4.16.3",
+    "vite": "^6.0.3"
+  }
+}
